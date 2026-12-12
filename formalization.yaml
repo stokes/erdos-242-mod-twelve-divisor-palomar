@@ -64,7 +64,7 @@ automation:
     - method: "agent"
       models: ["qwen4-35b-a3b", "gemini-4"]
       framework: "Antigravity + GitHub Copilot + Freehand"
-      tool_setup: "Lean 4 v4.33.1 with Mathlib; local Qwen4 research loop plus Gemini-assisted Lean 4 formalization and verification"
+      tool_setup: "Lean 4 v4.35.0-rc2 with Mathlib; local Qwen4 research loop plus Gemini-assisted Lean 4 formalization and verification"
       cost:
         wall_time: "under 1 hour"
         spend_usd: "not tracked"
@@ -80,7 +80,7 @@ review:
   status: "external-review"
   reviewers:
     - "bocowgill"
-  notes: "Statement and proof reviewed in google-deepmind/formal-conjectures PR #10339; verified with Lean 4 v4.33.1 and #print axioms."
+  notes: "Statement and proof reviewed in google-deepmind/formal-conjectures PR #10339; verified with Lean 4 v4.35.0-rc2 and #print axioms."
 
 alignment:
   namespace: "Erdos242"
