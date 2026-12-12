@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #242: Mod-12 Divisor Criterion"
+  description: >-
+    Self-contained Lean 4 formalization of the r = 3 divisor criterion for
+    Erdős Problem #242 (the Erdős–Straus conjecture): for every integer n > 2
+    with n ≡ 1 (mod 12), if (n + 3) / 4 has a divisor q ≡ 2 (mod 3), then 4 / n
+    admits a three-term Egyptian fraction decomposition 1 / x + 1 / y + 1 / z
+    with strictly increasing positive integer denominators 1 ≤ x < y < z.
+  authors:
+    - "Matt Stokes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Matt Stokes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68"]
+
+sources:
+  - title: "Erdős Problem #242 (Erdős–Straus Conjecture)"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Ernst G. Straus"
+        role: "problem-proposer"
+      - name: "Thomas Bloom"
+        role: "editor"
+    id: "https://www.erdosproblems.com/242"
+    type: "web post"
+    location: "https://www.erdosproblems.com/242"
+    relationship: "independently-proves"
+    note: "Formalizes the elementary r = 3 divisor criterion for the n ≡ 1 (mod 12) frontier of Erdős Problem #242."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Sur les décompositions de nombres rationnels en fractions primaires"
+    authors:
+      - "Wacław Sierpiński"
+    type: "article"
+    location: "Mathesis 65 (1956), 16–32"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/10339"
+    relationship: "builds-on"
+    note: "Companion Palomar entry for FormalConjectures/ErdosProblems/242.lean PR #10339."
+
+status:
+  scope: >-
+    Proves the elementary r = 3 divisor criterion for Erdős Problem #242:
+    if n > 2, n % 12 = 1, and (n + 3) / 4 has a divisor q with q % 3 = 2,
+    then 4 / n = 1 / x + 1 / y + 1 / z for distinct positive integers
+    1 ≤ x < y < z. Does not prove the full Erdős–Straus conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["qwen4-35b-a3b", "gemini-4"]
+      framework: "Antigravity + GitHub Copilot + Freehand"
+      tool_setup: "Lean 4 v4.33.1 with Mathlib; local Qwen4 research loop plus Gemini-assisted Lean 4 formalization and verification"
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Constructive witnesses x = (n + 3) / 4, u = (n * q + 1) / 3, y = u * (x / q), z = n * x * u verified via field_simp and linear_combination."
+  spend_usd: "not tracked"
+  notes: "Human-directed research loop and statement audit with AI-assisted Lean 4 formalization; verified by Lean 4 kernel."
+
+fidelity:
+  divergences: "None known; statement matches Erdos242.erdos_242.variants.mod_twelve_divisor in google-deepmind/formal-conjectures PR #10339."
+
+review:
+  status: "external-review"
+  reviewers:
+    - "bocowgill"
+  notes: "Statement and proof reviewed in google-deepmind/formal-conjectures PR #10339; verified with Lean 4 v4.33.1 and #print axioms."
+
+alignment:
+  namespace: "Erdos242"
+  statements:
+    - source: "r = 3 divisor criterion for Erdős Problem #242 (n ≡ 1 mod 12)"
+      lean: "Erdos242.erdos_242.variants.mod_twelve_divisor"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to FormalConjectures/ErdosProblems/242.lean PR #10339."
+
+acknowledgements: "Mathlib community, Google DeepMind Formal Conjectures authors, and Palomar Registry."
